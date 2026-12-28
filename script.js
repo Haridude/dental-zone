@@ -134,3 +134,63 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionQu
     { passive: true }
   );
 }
+
+// ===== Liquid touch and motion =====
+(() => {
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const add = (parent, tag, cls) => {
+    const el = document.createElement(tag);
+    el.className = cls;
+    parent.appendChild(el);
+    return el;
+  };
+
+  const hero = document.querySelector(".hero");
+  if (hero) {
+    add(hero, "div", "blob one");
+    add(hero, "div", "blob two");
+    hero.insertAdjacentHTML("beforeend", '<svg class="wave" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path fill="#f7f2e8" d="M0 24Q150 0 300 24T600 24T900 24T1200 24V46H0Z"/></svg>');
+  }
+
+  const bar = add(document.body, "div", "scroll-bar");
+  const call = add(document.body, "a", "call-float");
+  call.href = "tel:+919400316051";
+  call.textContent = "Call now";
+  const contact = document.querySelector("#contact");
+
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+    const atEnd = contact && contact.getBoundingClientRect().top < window.innerHeight;
+    call.classList.toggle("hide", window.scrollY < 300 || atEnd);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  if (calm) return;
+
+  window.addEventListener("pointerdown", (e) => {
+    const r = add(document.body, "span", "ripple");
+    r.style.left = `${e.clientX}px`;
+    r.style.top = `${e.clientY}px`;
+    r.addEventListener("animationend", () => r.remove());
+  }, { passive: true });
+
+  // 3D tilt on laptop
+  if (fine) {
+    document.querySelectorAll(".service-card, .doctor-card, .location-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const b = card.getBoundingClientRect();
+        const x = (e.clientX - b.left) / b.width - 0.5;
+        const y = (e.clientY - b.top) / b.height - 0.5;
+        card.style.rotate = `${-y} ${x} 0 ${Math.hypot(x, y) * 10}deg`;
+        card.style.translate = "0 -6px";
+      });
+      card.addEventListener("pointerleave", () => {
+        card.style.rotate = "";
+        card.style.translate = "";
+      });
+    });
+  }
+})();
