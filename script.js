@@ -198,11 +198,13 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionQu
 // Treatment pills: tap to jump to the matching card
 (() => {
   const pills = document.querySelectorAll(".treatment-marquee button");
+  pills.forEach((p) => (p.dataset.name = p.textContent.trim()));
   const cards = [...document.querySelectorAll(".service-card")];
+  cards.forEach((c) => (c.dataset.name = c.querySelector("h3").textContent.trim()));
   pills.forEach((pill) => {
     pill.addEventListener("click", () => {
-      const word = pill.textContent.trim().replace("Implants", "Full Mouth Implants");
-      const card = cards.find((c) => c.querySelector("h3").textContent.includes(word));
+      const word = pill.dataset.name.replace("Implants", "Full Mouth Implants");
+      const card = cards.find((c) => c.dataset.name.includes(word));
       if (!card) return;
       pills.forEach((p) => p.classList.toggle("active", p === pill));
       cards.forEach((c) => c.classList.toggle("picked", c === card));
@@ -232,7 +234,7 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionQu
   if (!box.showModal) return;
 
   const open = (card) => {
-    const name = card.querySelector("h3").textContent.trim();
+    const name = card.dataset.name;
     const d = info[name];
     if (!d) return;
     const msg = encodeURIComponent(`Hi, I want to know about ${name}`);
