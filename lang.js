@@ -79,7 +79,7 @@
   const btn = document.createElement("button");
   btn.type = "button";
   btn.className = "lang";
-  document.querySelector(".nav-shell").appendChild(btn);
+  (document.querySelector(".tools") || document.querySelector(".nav-shell")).appendChild(btn);
 
   const show = () => {
     apply(document.body);

@@ -279,3 +279,27 @@ if ("IntersectionObserver" in window) {
   });
   document.querySelectorAll(".hero, .section h2, .treatment-marquee, .button.primary").forEach((el) => pause.observe(el));
 }
+
+// Sun / moon switch
+(() => {
+  const root = document.documentElement;
+  const tools = document.createElement("div");
+  tools.className = "tools";
+  document.querySelector(".nav-shell").appendChild(tools);
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "theme";
+  tools.appendChild(btn);
+  const paint = () => {
+    const dark = root.classList.contains("dark");
+    btn.textContent = dark ? "☀️" : "🌙";
+    btn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#0f1c1a" : "#f7f2e8";
+  };
+  btn.addEventListener("click", () => {
+    const dark = root.classList.toggle("dark");
+    try { localStorage.setItem("theme", dark ? "dark" : "light"); } catch (e) {}
+    paint();
+  });
+  paint();
+})();
