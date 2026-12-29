@@ -211,3 +211,56 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionQu
     });
   });
 })();
+
+// Treatment details popup
+(() => {
+  const info = {
+    "Root Canal Treatment": ["Removes infected tissue from inside a tooth so the natural tooth can be saved.", "Toothache, lasting sensitivity to hot or cold, swelling or a deep cavity.", "Usually 1 to 3 visits. The area is numbed first. A crown is often advised afterwards."],
+    "Teeth Whitening": ["Lightens stains to give a brighter shade.", "Stains from tea, coffee, tobacco or age.", "Often one visit of about an hour. Short-term sensitivity can happen. Fillings and crowns do not change colour."],
+    "Full Mouth Implants": ["Fixed or removable teeth supported by implants in the jaw.", "People missing most or all of their teeth.", "Done in stages, often over several months. Scans check bone and health first."],
+    "Extractions & Wisdom Teeth": ["Removal of a damaged, crowded or impacted tooth.", "Pain, infection, or wisdom teeth that cannot come out properly.", "Usually one visit with numbing, plus aftercare advice for healing."],
+    "Single Tooth Implants": ["An implant and crown that replace one missing tooth.", "A gap from a lost tooth, with enough healthy bone and gum.", "Often 3 to 6 months from implant to final crown."],
+    "Dental Fillings": ["Repairs a cavity or chip with tooth-coloured material.", "Small holes, broken edges or worn old fillings.", "Usually one short visit."],
+    "Smile Designing": ["A plan to improve the shape, colour and alignment of your smile.", "Gaps, chips, uneven or stained front teeth.", "A consultation first, then one or more visits depending on the plan."],
+    "Gum Surgery": ["Treats gum disease or reshapes the gums.", "Bleeding or receding gums, loose teeth or deep gum pockets.", "Done with numbing. Follow-up visits check healing."],
+    "Paediatric Dentistry": ["Gentle dental care for children.", "First check-ups, cavities, milk tooth problems and prevention.", "Short, friendly visits. A parent or guardian should come along."],
+    "Crowns & Bridges": ["A crown covers a weak tooth. A bridge fills a gap using nearby teeth.", "Broken teeth, after root canal, or one or more missing teeth.", "Usually 2 visits."]
+  };
+  const box = document.createElement("dialog");
+  box.className = "sheet";
+  document.body.appendChild(box);
+  if (!box.showModal) return;
+
+  const open = (card) => {
+    const name = card.querySelector("h3").textContent.trim();
+    const d = info[name];
+    if (!d) return;
+    const msg = encodeURIComponent(`Hi, I want to know about ${name}`);
+    box.innerHTML = `<button type="button" class="sheet-close" aria-label="Close">&times;</button>
+      <img src="${card.querySelector("img").getAttribute("src")}" alt="">
+      <div><h3>${name}</h3>
+      <h4>What it is</h4><p>${d[0]}</p>
+      <h4>Who may need it</h4><p>${d[1]}</p>
+      <h4>Visits and time</h4><p>${d[2]}</p>
+      <h4>Coming from abroad?</h4><p>Message us before you travel to check how many visits you may need.</p>
+      <p class="sheet-note">General information only. Your dentist will advise after an examination.</p>
+      <a class="button primary" target="_blank" rel="noopener" href="https://wa.me/919400316051?text=${msg}">Ask on WhatsApp</a></div>`;
+    box.showModal();
+    box.scrollTop = 0;
+    document.body.classList.add("menu-open");
+  };
+
+  box.addEventListener("close", () => document.body.classList.remove("menu-open"));
+  box.addEventListener("click", (e) => {
+    if (e.target === box || e.target.closest(".sheet-close")) box.close();
+  });
+
+  document.querySelectorAll(".service-card").forEach((card) => {
+    const more = document.createElement("button");
+    more.type = "button";
+    more.className = "more";
+    more.textContent = "Know more →";
+    card.querySelector("div").appendChild(more);
+    card.addEventListener("click", () => open(card));
+  });
+})();
