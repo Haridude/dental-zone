@@ -194,3 +194,20 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionQu
     });
   }
 })();
+
+// Treatment pills: tap to jump to the matching card
+(() => {
+  const pills = document.querySelectorAll(".treatment-marquee button");
+  const cards = [...document.querySelectorAll(".service-card")];
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const word = pill.textContent.trim().replace("Implants", "Full Mouth Implants");
+      const card = cards.find((c) => c.querySelector("h3").textContent.includes(word));
+      if (!card) return;
+      pills.forEach((p) => p.classList.toggle("active", p === pill));
+      cards.forEach((c) => c.classList.toggle("picked", c === card));
+      card.classList.add("visible");
+      card.scrollIntoView({ block: "center" });
+    });
+  });
+})();
