@@ -1,6 +1,18 @@
 // English / Malayalam switch
 (() => {
   const ml = {
+    "FAQ": "ചോദ്യങ്ങൾ",
+    "Common questions.": "സാധാരണ ചോദ്യങ്ങൾ.",
+    "Is the treatment painful?": "ചികിത്സ വേദനിക്കുമോ?",
+    "The area is usually numbed, so you should feel little pain. Tell the dentist if you feel anything.": "സാധാരണ മരവിപ്പിച്ചാണ് ചെയ്യുന്നത്, അതിനാൽ വേദന കുറവായിരിക്കും. എന്തെങ്കിലും തോന്നിയാൽ ഡോക്ടറോട് പറയുക.",
+    "How much will it cost?": "എത്ര ചെലവാകും?",
+    "It depends on your teeth and the treatment. Call or WhatsApp us; you get an estimate after a check-up.": "പല്ലിൻ്റെ അവസ്ഥയും ചികിത്സയും അനുസരിച്ചിരിക്കും. പരിശോധനയ്ക്ക് ശേഷം ഏകദേശ തുക പറയാം.",
+    "Do I need an appointment?": "അപ്പോയിൻ്റ്മെൻ്റ് വേണോ?",
+    "Please call or message first so we can plan your visit.": "സന്ദർശനം ക്രമീകരിക്കാൻ ആദ്യം വിളിക്കുകയോ മെസ്സേജ് അയക്കുകയോ ചെയ്യുക.",
+    "I live abroad. Can I plan treatment?": "ഞാൻ വിദേശത്താണ്. ചികിത്സ പ്ലാൻ ചെയ്യാമോ?",
+    "Message us before you travel with your dates and concern. Some treatments need more than one trip.": "യാത്രയ്ക്ക് മുമ്പ് തീയതിയും പ്രശ്നവും അറിയിക്കുക. ചില ചികിത്സകൾക്ക് ഒന്നിലധികം തവണ വരേണ്ടിവരും.",
+    "How often should I have a check-up?": "എത്ര ഇടവേളയിൽ പരിശോധിക്കണം?",
+    "Every six months suits many people. Your dentist may advise differently.": "പലർക്കും ആറ് മാസത്തിലൊരിക്കൽ മതി. ഡോക്ടർ മറ്റൊന്ന് നിർദ്ദേശിച്ചേക്കാം.",
     "Treatments": "ചികിത്സകൾ", "Doctors": "ഡോക്ടർമാർ", "Gallery": "ഗാലറി", "Locations": "ക്ലിനിക്കുകൾ", "Contact": "ബന്ധപ്പെടുക",
     "Book appointment": "അപ്പോയിൻ്റ്മെൻ്റ്", "Call now": "ഇപ്പോൾ വിളിക്കൂ", "Explore treatments": "ചികിത്സകൾ കാണുക",
     "Kottayam | Changanacherry | Mammoodu": "കോട്ടയം | ചങ്ങനാശ്ശേരി | മാമ്മൂട്",

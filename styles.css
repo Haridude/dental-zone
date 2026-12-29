@@ -1244,3 +1244,5 @@ html[lang="ml"] .nav-links { gap: 14px; font-size: .9rem; }
   .sheet::backdrop { backdrop-filter: none; }
 }
 @keyframes drift { from { transform: translate3d(0,0,0) rotate(0); } to { transform: translate3d(-30px,36px,0) rotate(70deg); } }
+#faq .doctor-more { margin-top: 12px; }
+#faq p:not(.section-kicker) { margin: 0; padding: 0 20px 18px; color: var(--muted); }
