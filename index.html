@@ -12,8 +12,28 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=8">
+  <style>
+    #splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#f7f2e8;animation:spOut .6s cubic-bezier(.7,0,.2,1) 1.8s forwards}
+    .dark #splash{background:#0f1c1a}
+    #splash .sp{position:relative;display:grid;place-items:center;width:250px;height:250px}
+    #splash i{position:absolute;inset:0;border:2px solid #087b78;border-radius:42% 58% 63% 37%/45% 40% 60% 55%;opacity:0;animation:spRing 2.4s linear forwards}
+    #splash i+i{inset:14px;border-color:#9ed8c5;animation-direction:normal;animation-delay:.15s}
+    #splash .lg{position:relative;width:180px;padding:12px;border-radius:18px;background:#f7f2e8;overflow:hidden;animation:spLogo .9s cubic-bezier(.22,1,.36,1) both}
+    #splash img{display:block;width:100%}
+    #splash .lg::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.8),transparent 65%);transform:translateX(-110%);animation:spShine .9s ease .7s forwards}
+    @keyframes spLogo{from{opacity:0;transform:scale(.7) translateY(14px)}}
+    @keyframes spRing{0%{opacity:0;transform:rotate(0) scale(.7)}25%{opacity:.8}100%{opacity:.5;transform:rotate(200deg) scale(1)}}
+    @keyframes spShine{to{transform:translateX(110%)}}
+    @keyframes spOut{to{opacity:0;transform:scale(1.08);visibility:hidden}}
+    .hero-content.visible .eyebrow{animation-delay:1.9s}
+    .hero-content.visible h1{animation-delay:1.98s}
+    .hero-content.visible .hero-copy{animation-delay:2.06s}
+    .hero-content.visible .hero-actions{animation-delay:2.14s}
+    @media (prefers-reduced-motion:reduce){#splash{display:none}}
+  </style>
 </head>
 <body>
+  <div id="splash" aria-hidden="true"><div class="sp"><i></i><i></i><div class="lg"><img src="assets/logo.png" alt=""></div></div></div>
   <header class="site-header" id="top">
     <nav class="nav-shell" aria-label="Primary navigation">
       <a class="brand" href="#top" aria-label="The Dental Zone home">
