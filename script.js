@@ -165,7 +165,12 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionQu
     const atEnd = contact && contact.getBoundingClientRect().top < window.innerHeight;
     call.classList.toggle("hide", window.scrollY < 300 || atEnd);
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
+  let queued = false;
+  window.addEventListener("scroll", () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; onScroll(); });
+  }, { passive: true });
   onScroll();
 
   if (calm) return;
@@ -266,3 +271,11 @@ if (window.matchMedia("(hover: hover) and (pointer: fine)").matches && !motionQu
     card.addEventListener("click", () => open(card));
   });
 })();
+
+// Pause looping animations while they are off screen
+if ("IntersectionObserver" in window) {
+  const pause = new IntersectionObserver((list) => {
+    list.forEach((e) => e.target.classList.toggle("off", !e.isIntersecting));
+  });
+  document.querySelectorAll(".hero, .section h2, .treatment-marquee, .button.primary").forEach((el) => pause.observe(el));
+}

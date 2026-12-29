@@ -1234,3 +1234,13 @@ html[lang="ml"] .hero h1 { font-size: clamp(2.85rem, 9vw, 5.8rem); }
 html[lang="ml"] .section h2, html[lang="ml"] .appointment h2 { font-size: clamp(1.6rem, 6vw, 2.6rem); line-height: 1.35; }
 html[lang="ml"] .nav-links { gap: 14px; font-size: .9rem; }
 @media (max-width: 1180px) and (min-width: 981px) { html[lang="ml"] .nav-cta { display: none; } html[lang="ml"] .lang { right: 14px; } }
+
+/* ===== Smoother on phones: same motion, less repainting ===== */
+.blob { will-change: transform; }
+.off, .off *, .off::after { animation-play-state: paused !important; }
+@media (hover: none), (pointer: coarse) {
+  /* rotate a fixed blob shape instead of redrawing it every frame */
+  .blob { border-radius: 42% 58% 63% 37% / 45% 40% 60% 55%; animation-name: drift; }
+  .sheet::backdrop { backdrop-filter: none; }
+}
+@keyframes drift { from { transform: translate3d(0,0,0) rotate(0); } to { transform: translate3d(-30px,36px,0) rotate(70deg); } }
